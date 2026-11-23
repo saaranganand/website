@@ -20,7 +20,7 @@ const portfolioProjects = [
       { title: "Achieved 92.5% keyword coverage across 40 concepts in evaluation"},
       { title: "Co-authored a full paper submitted to ACM UIST 2026 and ACM CHI 2027"},
     ],
-    link: "https://youtu.be/W3Wush9SCtM",
+    link: "https://youtu.be/6px1I45Cz4g",
     image: speakswarm,
   },
   {
