@@ -1,19 +1,5 @@
 import { ArrowUpRightIcon } from "@/components/icons";
-
-const footerLinks = [
-  {
-    title: "Github",
-    href: "https://github.com/saaranganand",
-  },
-  {
-    title: "LinkedIn",
-    href: "https://www.linkedin.com/in/saaranganand/",
-  },
-  {
-    title: "Instagram",
-    href: "https://www.instagram.com/saarang_a/",
-  },
-];
+import { socialLinks } from "@/lib/site";
 
 export const Footer = () => {
   return (
@@ -22,7 +8,7 @@ export const Footer = () => {
         <div className="border-t border-white/15 py-6 text-sm flex flex-col md:flex-row md:justify-between items-center gap-8">
           <div className="text-white/40">&copy; 2026. All rights reserved.</div>
           <nav className="flex flex-col md:flex-row items-center gap-8">
-            {footerLinks.map((link) => (
+            {socialLinks.map((link) => (
               <a
                 href={link.href}
                 key={link.title}

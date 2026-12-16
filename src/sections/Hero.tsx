@@ -7,7 +7,7 @@ const AVAILABLE = false;
 
 export const HeroSection = () => {
   return (
-    <div id="home" className="py-24 md:py-36 lg:py-44 relative z-0 overflow-x-clip">
+    <section id="home" className="py-24 md:py-36 lg:py-44 relative z-0 overflow-x-clip">
       <div className="absolute inset-0 pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_70%,transparent)]">
         <div className="size-[620px] hero-ring"></div>
         <div className="size-[820px] hero-ring"></div>
@@ -56,6 +56,6 @@ export const HeroSection = () => {
           </a>
         </div>
       </div>
-    </div>
+    </section>
   );
 };

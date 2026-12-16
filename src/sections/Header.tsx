@@ -2,7 +2,7 @@ import { ScrollLink } from "@/components/ScrollLink";
 
 export const Header = () => {
   return (
-  <div className="flex justify-center items-center fixed top-3 w-full z-index z-10">
+  <header className="flex justify-center items-center fixed top-3 w-full z-10">
     <nav className="flex gap-1 p-0.5 border border-white/15 rounded-full bg-white/10 backdrop-blur">
       <ScrollLink href="#home" className="nav-item hidden md:block">Home</ScrollLink>
       <ScrollLink href="#projects" className="nav-item">Projects</ScrollLink>
@@ -10,6 +10,6 @@ export const Header = () => {
       <ScrollLink href="#about" className="nav-item">About</ScrollLink>
       <a href="mailto:saaranganand2013@gmail.com" className="nav-item bg-white text-gray-900 hover:bg-white/70 hover:text-gray-900">Contact</a>
     </nav>
-  </div>
+  </header>
   );
 };

@@ -3,7 +3,7 @@ import { Card } from "@/components/Card";
 
 export const ContactSection = () => {
   return (
-    <div className="py-12 lg:py-16">
+    <section className="py-12 lg:py-16">
       <div className="container">
         <Card className="p-8 md:p-10 text-center md:text-left">
           <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center md:justify-between">
@@ -26,6 +26,6 @@ export const ContactSection = () => {
           </div>
         </Card>
       </div>
-    </div>
+    </section>
   );
 };
