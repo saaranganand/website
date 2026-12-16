@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Personal website
 
-## Getting Started
+Source for Saarang Anand's portfolio: a single page covering projects, experience, background and contact details.
 
-First, run the development server:
+Built with [Next.js](https://nextjs.org/) (App Router), React, TypeScript and [Tailwind CSS](https://tailwindcss.com/), and hosted on [Vercel](https://vercel.com/).
+
+## Running it locally
+
+Requires Node.js 20.9 or later.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server with hot reload |
+| `npm run build` | Production build |
+| `npm start` | Serves the production build |
+| `npm run lint` | ESLint, with the Next.js and TypeScript rules |
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Editing content
 
-## Learn More
+Most content is plain data at the top of each section file, so updating the site rarely means touching markup.
 
-To learn more about Next.js, take a look at the following resources:
+| To change | Edit |
+| --- | --- |
+| Name, page title, description, social links | `src/lib/site.ts` |
+| Status badge under the hero photo | `AVAILABLE` in `src/sections/Hero.tsx` |
+| Projects | `portfolioProjects` in `src/sections/Projects.tsx` |
+| Jobs, research and leadership | `experiences` and `leadership` in `src/sections/Experience.tsx` |
+| Toolbox, reading list, hobbies and awards | the lists at the top of `src/sections/About.tsx` |
+| Current job shown to search engines | `personJsonLd` in `src/app/page.tsx` |
+| Link preview image | replace `src/app/opengraph-image.png` (1200 × 630) and its `.alt.txt` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Photos and screenshots live in `src/assets/images`, and toolbox logos in `src/assets/icons`. A toolbox logo can be any SVG: it's drawn as a white silhouette whatever its colours.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+src/
+  app/          layout, page and metadata files (icons, share image, robots.txt, sitemap)
+  sections/     one component per section of the page
+  components/   shared pieces: cards, toolbox strip, book stack, floating hobbies, icons
+  lib/site.ts   site-wide facts used by the metadata, sitemap and footer
+  assets/       images and logos
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The site's public address comes from Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, which is set at build time. It feeds the canonical link, the sitemap, `robots.txt` and the link preview tags. Builds outside Vercel fall back to `http://localhost:3000`.
