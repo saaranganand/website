@@ -12,7 +12,7 @@ export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const siteName = "Saarang Anand";
 export const siteTitle = "Saarang Anand";
-export const siteDescription = "Computer science student @ SFU and full stack software engineer. Passionate about building efficient systems and automating repetitive tasks.";
+export const siteDescription = "Computer Science Honours student at SFU and full stack software engineer. Passionate about building efficient systems and automating repetitive tasks.";
 
 export const socialLinks = [
   {
