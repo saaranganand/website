@@ -9,10 +9,10 @@ export const ContactSection = () => {
           <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center md:justify-between">
             <div>
               <h2 className="font-serif text-2xl md:text-3xl">
-                Let's get in touch
+                Let&apos;s get in touch
               </h2>
               <p className="text-sm md:text-base text-white/60 mt-2">
-                Whether it's a role, a project, or just to chat: my inbox is
+                Whether it&apos;s a role, a project, or just to chat: my inbox is
                 always open.
               </p>
             </div>
