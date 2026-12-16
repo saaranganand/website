@@ -38,6 +38,12 @@ export const ArrowDownIcon = (props: IconProps) => (
   </svg>
 );
 
+export const PlayIcon = (props: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+    <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.08-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+  </svg>
+);
+
 export const CheckCircleIcon = (props: IconProps) => (
   <svg
     viewBox="0 0 24 24"

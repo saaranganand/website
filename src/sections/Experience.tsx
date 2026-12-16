@@ -1,14 +1,42 @@
+import type { ReactNode } from "react";
+import type { StaticImageData } from "next/image";
 import { twMerge } from "tailwind-merge";
-import { ArrowUpRightIcon, CheckCircleIcon } from "@/components/icons";
+import { CheckCircleIcon, PlayIcon } from "@/components/icons";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Card } from "@/components/Card";
+import { CertificateCard } from "@/components/MediaCard";
+import { SwapButton, SwapStack } from "@/components/SwapStack";
+import { VideoCard } from "@/components/VideoCard";
+import googleResearchCertificate from "@/assets/images/google_research_cert.jpeg";
+import gdscCertificate from "@/assets/images/GDSC_22-23_Core_Team_Certificate_-_2023-08-17T210802_301-transformed.jpeg";
+import workshopThumbnail from "@/assets/images/dns-workshop-thumbnail.jpg";
+
+// A certificate or video shown on the site itself, tucked behind its role card
+type Showcase = {
+  /** Text of the button in the role card that brings it forward */
+  label: string;
+  /** What it is, for assistive tech */
+  name: string;
+} & (
+  | { kind: "certificate"; image: StaticImageData; alt: string }
+  | { kind: "video"; youtubeId: string; thumbnail: StaticImageData }
+);
 
 type Experience = {
   company: string;
   period: string;
   roles: { title: string; period?: string }[];
   highlights: string[];
-  link?: { label: string; href: string };
+  showcase?: Showcase;
+};
+
+type Leadership = {
+  organization: string;
+  role: string;
+  period: string;
+  hours: string;
+  highlights: string[];
+  showcase?: Showcase;
 };
 
 const isCurrent = (period: string) => period.includes("Present");
@@ -50,14 +78,17 @@ const experiences: Experience[] = [
       "Prototyped experiments relating networking metrics to QoE for haptic data",
       "Designed and presented a research poster at an on-campus conference",
     ],
-    link: {
+    showcase: {
+      kind: "certificate",
       label: "Google Research certificate",
-      href: "https://drive.google.com/file/d/1RyYHY2lZ0dgjp5SpbRaJgi3J_Pi-d3TZ/view?usp=sharing",
+      name: "Google Research certificate",
+      image: googleResearchCertificate,
+      alt: "Google Research certificate of participation presented to Saarang Anand for attending the 2023-2024 Explore Computer Science Research Workshop at Simon Fraser University",
     },
   },
 ];
 
-const leadership = [
+const leadership: Leadership[] = [
   {
     organization: "Developers & Systems Club",
     role: "Executive Director",
@@ -69,9 +100,12 @@ const leadership = [
       "Led community engagement and programming content creation",
       "Owned the club's finances, including bookkeeping and transaction tracking",
     ],
-    link: {
+    showcase: {
+      kind: "video",
       label: "Watch my workshop",
-      href: "https://www.youtube.com/watch?v=kLs5zaqYha4",
+      name: "DNS x GameDev Raylib Workshop #1",
+      youtubeId: "kLs5zaqYha4",
+      thumbnail: workshopThumbnail,
     },
   },
   {
@@ -84,12 +118,76 @@ const leadership = [
       "Developed interactive workshop content to improve attendee learning",
       "Planned monthly events with a team of 6 executives, from logistics to outreach",
     ],
-    link: {
+    showcase: {
+      kind: "certificate",
       label: "Core Team certificate",
-      href: "https://drive.google.com/file/d/1uLUwcE4xCo0gBJJ35Pkm-GgsGauoZX18/view?usp=sharing",
+      name: "GDSC Core Team certificate",
+      image: gdscCertificate,
+      alt: "Google Developer Student Clubs certificate of completion awarded to Saarang Anand for serving as a Core Team Member at Simon Fraser University - Burnaby for the 2022 - 2023 academic year",
     },
   },
 ];
+
+const showcaseButtonClassName =
+  "inline-flex items-center gap-2 py-2 px-3 border border-white/10 rounded-lg text-sm font-semibold text-white/70 transition-colors duration-200 hover:bg-white/5 hover:text-white";
+
+const ShowcaseIcon = ({ showcase, className }: { showcase: Showcase; className: string }) =>
+  showcase.kind === "video" ? (
+    <PlayIcon className={className} />
+  ) : (
+    <CheckCircleIcon className={className} />
+  );
+
+/**
+ * Puts a role card in a stack with its showcase tucked behind it, or leaves
+ * the card as it is if it has none.
+ */
+const ShowcaseStack = ({
+  organization,
+  showcase,
+  children,
+}: {
+  organization: string;
+  showcase?: Showcase;
+  children: ReactNode;
+}) => {
+  if (!showcase) return children;
+
+  return (
+    // Room above for the peeking corner
+    <SwapStack
+      className="mt-4"
+      front={{
+        name: organization,
+        showLabel: `Back to ${organization}`,
+        tab: organization,
+        content: children,
+      }}
+      back={{
+        name: showcase.name,
+        showLabel: `Show ${showcase.name}`,
+        aspectRatio:
+          showcase.kind === "video" ? 16 / 9 : showcase.image.width / showcase.image.height,
+        tab: (
+          <>
+            <ShowcaseIcon showcase={showcase} className="size-3.5" />
+            {showcase.kind === "video" ? "Workshop video" : "Certificate"}
+          </>
+        ),
+        content:
+          showcase.kind === "video" ? (
+            <VideoCard
+              youtubeId={showcase.youtubeId}
+              title={showcase.name}
+              thumbnail={showcase.thumbnail}
+            />
+          ) : (
+            <CertificateCard image={showcase.image} alt={showcase.alt} />
+          ),
+      }}
+    />
+  );
+};
 
 export const ExperienceSection = () => {
   return (
@@ -103,65 +201,63 @@ export const ExperienceSection = () => {
 
         <div className="mt-10 md:mt-20 flex flex-col gap-8">
           {experiences.map((experience) => (
-            <Card
+            <ShowcaseStack
               key={experience.company}
-              className="md:grid md:grid-cols-5 lg:grid-cols-3"
+              organization={experience.company}
+              showcase={experience.showcase}
             >
-              <div className="p-6 md:py-8 md:px-10 md:col-span-2 lg:col-span-1">
-                <p className="font-semibold uppercase tracking-widest text-sm text-emerald-300">
-                  {experience.period}
-                </p>
-                <h3 className="font-serif text-2xl md:text-3xl mt-2">
-                  {experience.company}
-                </h3>
-                {/* Role ladder: most recent role first. Current roles get an
-                    emerald dot; a role without its own period goes by the company's */}
-                <ol className="flex flex-col gap-3 mt-5">
-                  {experience.roles.map((role, roleIndex) => (
-                    <li key={role.title} className="relative pl-5">
-                      {roleIndex < experience.roles.length - 1 && (
-                        <span className="absolute left-[4.5px] top-3 -bottom-6 w-px bg-white/10" />
-                      )}
-                      <span
-                        className={twMerge(
-                          "absolute left-0 top-[7px] size-2.5 rounded-full bg-gray-600",
-                          isCurrent(role.period ?? experience.period) && "bg-emerald-300"
+              <Card className="md:grid md:grid-cols-5 lg:grid-cols-3">
+                <div className="p-6 md:py-8 md:px-10 md:col-span-2 lg:col-span-1">
+                  <p className="font-semibold uppercase tracking-widest text-sm text-emerald-300">
+                    {experience.period}
+                  </p>
+                  <h3 className="font-serif text-2xl md:text-3xl mt-2">
+                    {experience.company}
+                  </h3>
+                  {/* Role ladder: most recent role first. Current roles get an
+                      emerald dot; a role without its own period goes by the company's */}
+                  <ol className="flex flex-col gap-3 mt-5">
+                    {experience.roles.map((role, roleIndex) => (
+                      <li key={role.title} className="relative pl-5">
+                        {roleIndex < experience.roles.length - 1 && (
+                          <span className="absolute left-[4.5px] top-3 -bottom-6 w-px bg-white/10" />
                         )}
-                      />
-                      <p className="font-semibold">{role.title}</p>
-                      {role.period && (
-                        <p className="text-sm text-white/50">{role.period}</p>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </div>
+                        <span
+                          className={twMerge(
+                            "absolute left-0 top-[7px] size-2.5 rounded-full bg-gray-600",
+                            isCurrent(role.period ?? experience.period) && "bg-emerald-300"
+                          )}
+                        />
+                        <p className="font-semibold">{role.title}</p>
+                        {role.period && (
+                          <p className="text-sm text-white/50">{role.period}</p>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
 
-              <hr className="border-t-2 border-white/5 mx-6 md:hidden" />
+                <hr className="border-t-2 border-white/5 mx-6 md:hidden" />
 
-              <div className="p-6 md:col-span-3 md:self-center md:py-8 md:pl-0 md:pr-10 lg:col-span-2">
-                <ul className="flex flex-col gap-4">
-                  {experience.highlights.map((highlight) => (
-                    <li key={highlight} className="flex gap-2 text-sm md:text-base text-white/50">
-                      <CheckCircleIcon className="size-5 md:size-6 shrink-0" />
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="p-6 md:col-span-3 md:self-center md:py-8 md:pl-0 md:pr-10 lg:col-span-2">
+                  <ul className="flex flex-col gap-4">
+                    {experience.highlights.map((highlight) => (
+                      <li key={highlight} className="flex gap-2 text-sm md:text-base text-white/50">
+                        <CheckCircleIcon className="size-5 md:size-6 shrink-0" />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                {experience.link && (
-                  <a
-                    href={experience.link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 py-2 px-3 mt-6 border border-white/10 rounded-lg text-sm font-semibold text-white/70 transition-colors duration-200 hover:bg-white/5 hover:text-white"
-                  >
-                    <span>{experience.link.label}</span>
-                    <ArrowUpRightIcon className="size-4" />
-                  </a>
-                )}
-              </div>
-            </Card>
+                  {experience.showcase && (
+                    <SwapButton className={twMerge(showcaseButtonClassName, "mt-6")}>
+                      <span>{experience.showcase.label}</span>
+                      <ShowcaseIcon showcase={experience.showcase} className="size-4" />
+                    </SwapButton>
+                  )}
+                </div>
+              </Card>
+            </ShowcaseStack>
           ))}
         </div>
 
@@ -175,41 +271,43 @@ export const ExperienceSection = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 md:mt-12">
           {leadership.map((item) => (
-            <Card key={item.organization} className="p-6 md:p-8 flex flex-col">
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                <p className="font-semibold uppercase tracking-widest text-sm text-emerald-300">
-                  {item.period}
-                </p>
-                <span className="px-3 py-1 rounded-full border border-white/10 text-xs font-semibold text-white/60">
-                  {item.hours}
-                </span>
-              </div>
-              <h3 className="font-serif text-2xl mt-3">{item.organization}</h3>
-              <p className="text-white/60 mt-1">{item.role}</p>
+            <ShowcaseStack
+              key={item.organization}
+              organization={item.organization}
+              showcase={item.showcase}
+            >
+              {/* h-full: fill the grid row, so both cards in a row match */}
+              <Card className="p-6 md:p-8 flex flex-col h-full">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                  <p className="font-semibold uppercase tracking-widest text-sm text-emerald-300">
+                    {item.period}
+                  </p>
+                  <span className="px-3 py-1 rounded-full border border-white/10 text-xs font-semibold text-white/60">
+                    {item.hours}
+                  </span>
+                </div>
+                <h3 className="font-serif text-2xl mt-3">{item.organization}</h3>
+                <p className="text-white/60 mt-1">{item.role}</p>
 
-              <hr className="border-t-2 border-white/5 mt-4 md:mt-5" />
+                <hr className="border-t-2 border-white/5 mt-4 md:mt-5" />
 
-              <ul className="flex flex-col gap-3 mt-4 mb-6 md:mt-5">
-                {item.highlights.map((highlight) => (
-                  <li key={highlight} className="flex gap-2 text-sm text-white/50">
-                    <CheckCircleIcon className="size-5 shrink-0" />
-                    <span>{highlight}</span>
-                  </li>
-                ))}
-              </ul>
+                <ul className="flex flex-col gap-3 mt-4 mb-6 md:mt-5">
+                  {item.highlights.map((highlight) => (
+                    <li key={highlight} className="flex gap-2 text-sm text-white/50">
+                      <CheckCircleIcon className="size-5 shrink-0" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
 
-              {item.link && (
-                <a
-                  href={item.link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 self-start py-2 px-3 mt-auto border border-white/10 rounded-lg text-sm font-semibold text-white/70 transition-colors duration-200 hover:bg-white/5 hover:text-white"
-                >
-                  <span>{item.link.label}</span>
-                  <ArrowUpRightIcon className="size-4" />
-                </a>
-              )}
-            </Card>
+                {item.showcase && (
+                  <SwapButton className={twMerge(showcaseButtonClassName, "self-start mt-auto")}>
+                    <span>{item.showcase.label}</span>
+                    <ShowcaseIcon showcase={item.showcase} className="size-4" />
+                  </SwapButton>
+                )}
+              </Card>
+            </ShowcaseStack>
           ))}
         </div>
       </div>
