@@ -160,6 +160,8 @@ export const BookStack = ({
               <Image
                 src={book.cover}
                 alt=""
+                // Drawn at BOOK_HEIGHT tall, so request just that width, not the file's
+                sizes={`${Math.ceil((BOOK_HEIGHT * book.cover.width) / book.cover.height)}px`}
                 draggable={false}
                 className="h-full w-auto rounded shadow-lg shadow-black/50 ring-1 ring-white/10"
               />

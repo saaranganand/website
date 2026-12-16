@@ -3,7 +3,7 @@ import vibe from "@/assets/images/home-loggedin.png";
 import medical from "@/assets/images/medical.png";
 import speakswarm from "@/assets/images/usageexample1.png";
 import netai from "@/assets/images/1764903068285.jpeg";
-import ledsure from "@/assets/ledsure_demo.gif";
+import ledsure from "@/assets/ledsure_demo.webp";
 import Image from "next/image";
 import { ArrowUpRightIcon, CheckCircleIcon } from "@/components/icons";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -35,6 +35,8 @@ const portfolioProjects = [
     image: ledsure,
     // terminal output starts at the left edge, so crop from the right
     imageClassName: "object-left-top",
+    // animated: the optimizer would pass it through untouched, so skip the round trip
+    unoptimized: true,
   },
   {
     company: "ExploreCSR",
@@ -131,6 +133,7 @@ export const ProjectsSection = () => {
                   <Image
                     src={project.image}
                     alt={project.title}
+                    unoptimized={project.unoptimized}
                     className={`absolute inset-0 w-full h-full object-cover ${project.imageClassName ?? ""}`}
                   />
                 </div>

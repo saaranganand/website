@@ -17,6 +17,10 @@ export const HeroSection = () => {
         <div className="flex flex-col items-center">
           <Image
             src={memojiImage}
+            sizes="100px"
+            // Above the fold, so don't wait for lazy loading. Not `preload`:
+            // the largest element up here is the intro text, not this image
+            loading="eager"
             className="size-[100px] [filter:drop-shadow(1px_0_0_#047857)_drop-shadow(-1px_0_0_#047857)_drop-shadow(0_1px_0_#047857)_drop-shadow(0_-1px_0_#047857)]"
             alt="Person smirking"
           />
