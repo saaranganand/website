@@ -27,27 +27,10 @@ const RISE = "translate(16px, -72px) rotate(-3deg) scale(1)";
 const DIP = "translate(0px, 8px) rotate(-0.5deg) scale(0.97)";
 const DURATION = 650;
 
-const SwapContext = createContext<(layer: number) => void>(() => {});
 const LayerContext = createContext(true);
 
 /** Whether the card this is rendered in is the one in front */
 export const useIsFrontCard = () => useContext(LayerContext);
-
-/** A button inside the front card that brings the card behind it forward */
-export const SwapButton = ({
-  className,
-  children,
-}: {
-  className?: string;
-  children: ReactNode;
-}) => {
-  const show = useContext(SwapContext);
-  return (
-    <button type="button" onClick={() => show(1)} className={className}>
-      {children}
-    </button>
-  );
-};
 
 export const SwapStack = ({
   front: main,
@@ -107,88 +90,86 @@ export const SwapStack = ({
   };
 
   return (
-    <SwapContext.Provider value={show}>
-      <div
-        className={twMerge("relative isolate", className)}
-        onKeyDown={(event) => {
-          if (event.key === "Escape" && front !== 0) show(0);
-        }}
-      >
-        {/* The card behind comes first in the page, so once it's in front, Tab
-            goes from it to the main card's peeking corner, the way back */}
-        {[1, 0].map((i) => {
-          const layer = layers[i];
-          const isFront = i === front;
-          return (
+    <div
+      className={twMerge("relative isolate", className)}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && front !== 0) show(0);
+      }}
+    >
+      {/* The card behind comes first in the page, so once it's in front, Tab
+          goes from it to the main card's peeking corner, the way back */}
+      {[1, 0].map((i) => {
+        const layer = layers[i];
+        const isFront = i === front;
+        return (
+          <div
+            key={i}
+            ref={(el) => {
+              slots.current[i] = el;
+            }}
+            className={
+              i === 0
+                ? // The main card sets the box
+                  "relative h-full"
+                : // The other gets the same box to fit itself into
+                  "pointer-events-none absolute inset-0 [container-type:size]"
+            }
+            style={{ zIndex: isFront ? 2 : 1 }}
+          >
             <div
-              key={i}
               ref={(el) => {
-                slots.current[i] = el;
+                cards.current[i] = el;
               }}
-              className={
-                i === 0
-                  ? // The main card sets the box
-                    "relative h-full"
-                  : // The other gets the same box to fit itself into
-                    "pointer-events-none absolute inset-0 [container-type:size]"
-              }
-              style={{ zIndex: isFront ? 2 : 1 }}
+              role="group"
+              aria-label={layer.name}
+              tabIndex={-1}
+              className={twMerge(
+                i === 0 ? "relative h-full" : "pointer-events-auto absolute right-0 top-0",
+                "rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-emerald-300",
+                // The peeking card lifts a little on hover. `translate` is
+                // separate from `transform`, so it doesn't fight the swap animation
+                "[transition:translate_200ms_ease-out] has-[>button:hover]:[translate:0_-6px] motion-reduce:transition-none",
+              )}
+              style={{
+                transform: isFront ? FRONT : PEEK,
+                // In its own shape, as large as fits the main card's box
+                ...(i !== 0 && {
+                  aspectRatio: extra.aspectRatio,
+                  width: `min(100cqw, calc(100cqh * ${extra.aspectRatio}))`,
+                }),
+              }}
             >
+              <LayerContext.Provider value={isFront}>
+                <div inert={!isFront} className="h-full">
+                  {layer.content}
+                </div>
+              </LayerContext.Provider>
+
+              {/* Dims the card behind */}
               <div
-                ref={(el) => {
-                  cards.current[i] = el;
-                }}
-                role="group"
-                aria-label={layer.name}
-                tabIndex={-1}
                 className={twMerge(
-                  i === 0 ? "relative h-full" : "pointer-events-auto absolute right-0 top-0",
-                  "rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-emerald-300",
-                  // The peeking card lifts a little on hover. `translate` is
-                  // separate from `transform`, so it doesn't fight the swap animation
-                  "[transition:translate_200ms_ease-out] has-[>button:hover]:[translate:0_-6px] motion-reduce:transition-none",
+                  "pointer-events-none absolute inset-0 rounded-2xl bg-gray-950 transition-opacity duration-500",
+                  isFront ? "opacity-0" : "opacity-50",
                 )}
-                style={{
-                  transform: isFront ? FRONT : PEEK,
-                  // In its own shape, as large as fits the main card's box
-                  ...(i !== 0 && {
-                    aspectRatio: extra.aspectRatio,
-                    width: `min(100cqw, calc(100cqh * ${extra.aspectRatio}))`,
-                  }),
-                }}
-              >
-                <LayerContext.Provider value={isFront}>
-                  <div inert={!isFront} className="h-full">
-                    {layer.content}
-                  </div>
-                </LayerContext.Provider>
+              />
 
-                {/* Dims the card behind */}
-                <div
-                  className={twMerge(
-                    "pointer-events-none absolute inset-0 rounded-2xl bg-gray-950 transition-opacity duration-500",
-                    isFront ? "opacity-0" : "opacity-50",
-                  )}
-                />
-
-                {/* Covers the whole card, but only what shows of it is reachable */}
-                {!isFront && (
-                  <button
-                    type="button"
-                    aria-label={layer.showLabel}
-                    onClick={() => show(i)}
-                    className="group absolute inset-0 cursor-pointer rounded-2xl outline-none"
-                  >
-                    <span className="absolute right-4 top-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-gray-900 px-2.5 py-0.5 text-xs font-semibold text-white/70 shadow-lg transition-colors group-hover:text-white group-focus-visible:ring-2 group-focus-visible:ring-emerald-300">
-                      {layer.tab}
-                    </span>
-                  </button>
-                )}
-              </div>
+              {/* Covers the whole card, but only what shows of it is reachable */}
+              {!isFront && (
+                <button
+                  type="button"
+                  aria-label={layer.showLabel}
+                  onClick={() => show(i)}
+                  className="group absolute inset-0 cursor-pointer rounded-2xl outline-none"
+                >
+                  <span className="absolute right-4 top-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-gray-900 px-2.5 py-0.5 text-xs font-semibold text-white/70 shadow-lg transition-colors group-hover:text-white group-focus-visible:ring-2 group-focus-visible:ring-emerald-300">
+                    {layer.tab}
+                  </span>
+                </button>
+              )}
             </div>
-          );
-        })}
-      </div>
-    </SwapContext.Provider>
+          </div>
+        );
+      })}
+    </div>
   );
 };

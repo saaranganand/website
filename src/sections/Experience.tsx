@@ -5,7 +5,7 @@ import { CheckCircleIcon, PlayIcon } from "@/components/icons";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Card } from "@/components/Card";
 import { CertificateCard } from "@/components/MediaCard";
-import { SwapButton, SwapStack } from "@/components/SwapStack";
+import { SwapStack } from "@/components/SwapStack";
 import { VideoCard } from "@/components/VideoCard";
 import googleResearchCertificate from "@/assets/images/google_research_cert.jpeg";
 import gdscCertificate from "@/assets/images/GDSC_22-23_Core_Team_Certificate_-_2023-08-17T210802_301-transformed.jpeg";
@@ -13,8 +13,6 @@ import workshopThumbnail from "@/assets/images/dns-workshop-thumbnail.jpg";
 
 // A certificate or video shown on the site itself, tucked behind its role card
 type Showcase = {
-  /** Text of the button in the role card that brings it forward */
-  label: string;
   /** What it is, for assistive tech */
   name: string;
 } & (
@@ -80,7 +78,6 @@ const experiences: Experience[] = [
     ],
     showcase: {
       kind: "certificate",
-      label: "Google Research certificate",
       name: "Google Research certificate",
       image: googleResearchCertificate,
       alt: "Google Research certificate of participation presented to Saarang Anand for attending the 2023-2024 Explore Computer Science Research Workshop at Simon Fraser University",
@@ -102,7 +99,6 @@ const leadership: Leadership[] = [
     ],
     showcase: {
       kind: "video",
-      label: "Watch my workshop",
       name: "DNS x GameDev Raylib Workshop #1",
       youtubeId: "kLs5zaqYha4",
       thumbnail: workshopThumbnail,
@@ -120,16 +116,12 @@ const leadership: Leadership[] = [
     ],
     showcase: {
       kind: "certificate",
-      label: "Core Team certificate",
       name: "GDSC Core Team certificate",
       image: gdscCertificate,
       alt: "Google Developer Student Clubs certificate of completion awarded to Saarang Anand for serving as a Core Team Member at Simon Fraser University - Burnaby for the 2022 - 2023 academic year",
     },
   },
 ];
-
-const showcaseButtonClassName =
-  "inline-flex items-center gap-2 py-2 px-3 border border-white/10 rounded-lg text-sm font-semibold text-white/70 transition-colors duration-200 hover:bg-white/5 hover:text-white";
 
 const ShowcaseIcon = ({ showcase, className }: { showcase: Showcase; className: string }) =>
   showcase.kind === "video" ? (
@@ -248,13 +240,6 @@ export const ExperienceSection = () => {
                       </li>
                     ))}
                   </ul>
-
-                  {experience.showcase && (
-                    <SwapButton className={twMerge(showcaseButtonClassName, "mt-6")}>
-                      <span>{experience.showcase.label}</span>
-                      <ShowcaseIcon showcase={experience.showcase} className="size-4" />
-                    </SwapButton>
-                  )}
                 </div>
               </Card>
             </ShowcaseStack>
@@ -291,7 +276,7 @@ export const ExperienceSection = () => {
 
                 <hr className="border-t-2 border-white/5 mt-4 md:mt-5" />
 
-                <ul className="flex flex-col gap-3 mt-4 mb-6 md:mt-5">
+                <ul className="flex flex-col gap-3 mt-4 md:mt-5">
                   {item.highlights.map((highlight) => (
                     <li key={highlight} className="flex gap-2 text-sm text-white/50">
                       <CheckCircleIcon className="size-5 shrink-0" />
@@ -299,13 +284,6 @@ export const ExperienceSection = () => {
                     </li>
                   ))}
                 </ul>
-
-                {item.showcase && (
-                  <SwapButton className={twMerge(showcaseButtonClassName, "self-start mt-auto")}>
-                    <span>{item.showcase.label}</span>
-                    <ShowcaseIcon showcase={item.showcase} className="size-4" />
-                  </SwapButton>
-                )}
               </Card>
             </ShowcaseStack>
           ))}

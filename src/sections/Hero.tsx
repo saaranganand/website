@@ -39,7 +39,7 @@ export const HeroSection = () => {
             Saarang Anand
           </h1>
           <p className="mt-4 text-center text-white/60 md:text-lg">
-            Computer science student @ SFU and software engineer with experience across the full stack. Passionate about writing clean, efficient software.
+            Computer science student @ SFU and full stack software engineer. Passionate about building efficient systems and automating repetitive tasks.
           </p>
         </div>
         <div className="flex flex-col md:flex-row justify-center items-center mt-8 gap-4">

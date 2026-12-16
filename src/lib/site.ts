@@ -11,13 +11,12 @@ export const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   : `http://localhost:${process.env.PORT ?? 3000}`;
 
 export const siteName = "Saarang Anand";
-export const siteTitle = "Saarang Anand | Software Engineer";
-export const siteDescription =
-  "Computer science student at SFU and software engineer with experience across the full stack. Passionate about writing clean, efficient software.";
+export const siteTitle = "Saarang Anand";
+export const siteDescription = "Computer science student @ SFU and full stack software engineer. Passionate about building efficient systems and automating repetitive tasks.";
 
 export const socialLinks = [
   {
-    title: "Github",
+    title: "GitHub",
     href: "https://github.com/saaranganand",
   },
   {
@@ -25,7 +24,7 @@ export const socialLinks = [
     href: "https://www.linkedin.com/in/saaranganand/",
   },
   {
-    title: "Instagram",
-    href: "https://www.instagram.com/saarang_a/",
-  },
+    title: "Google Scholar",
+    href: "https://scholar.google.com/citations?user=VsWf8CkAAAAJ&hl=en"
+  }
 ];
