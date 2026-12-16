@@ -485,12 +485,12 @@ export const AboutSection = () => {
               />
               <ToolboxItems
                 items={toolboxItems}
-                itemsWrapperClassName="animate-move-left [animation-duration:120s]"
+                itemsWrapperClassName="animate-move-left [animation-duration:120s] motion-reduce:animate-none"
               />
               <ToolboxItems
                 items={toolboxItems}
                 className="mt-3"
-                itemsWrapperClassName="animate-move-right [animation-duration:100s]"
+                itemsWrapperClassName="animate-move-right [animation-duration:100s] motion-reduce:animate-none"
                 decorative
               />
             </Card>
@@ -511,7 +511,7 @@ export const AboutSection = () => {
                 className="h-full w-full object-cover object-left-top"
               />
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-20 rounded-full after:content-[''] after:absolute after:inset-0 after:outline after:outline-2 after:-outline-offset-2 after:rounded-full after:outline-gray-950/30">
-                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-300 to-sky-400 -z-20 animate-ping [animation-duration:2s]"></div>
+                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-300 to-sky-400 -z-20 animate-ping [animation-duration:2s] motion-reduce:animate-none"></div>
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-300 to-sky-400 -z-10"></div>
                 <Image
                   src={smileMemoji}

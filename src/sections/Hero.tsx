@@ -1,6 +1,7 @@
 import memojiImage from "@/assets/images/memoji-computer.png";
 import Image from "next/image";
 import { ArrowDownIcon } from "@/components/icons";
+import { ScrollLink } from "@/components/ScrollLink";
 
 const AVAILABLE = false;
 
@@ -26,7 +27,7 @@ export const HeroSection = () => {
           />
           <div className="bg-gray-950 border border-gray-800 px-4 py-1.5 inline-flex items-center gap-4 rounded-lg">
             <div className="bg-green-500 size-2.5 rounded-full relative">
-              <div className="bg-green-500 absolute inset-0 rounded-full animate-ping-large"></div>
+              <div className="bg-green-500 absolute inset-0 rounded-full animate-ping-large motion-reduce:animate-none"></div>
             </div>
             <div className="text-sm font-medium">
               {AVAILABLE ? "Available for new projects" : "Part-time SWE at Grit Financial Inc."}
@@ -42,13 +43,13 @@ export const HeroSection = () => {
           </p>
         </div>
         <div className="flex flex-col md:flex-row justify-center items-center mt-8 gap-4">
-          <a
+          <ScrollLink
             href="#projects"
             className="inline-flex items-center gap-2 border border-white/15 px-6 h-12 rounded-xl hover:bg-white/5 transition duration-300"
           >
             <span className="font-semibold">Explore My Work</span>
             <ArrowDownIcon className="size-4" />
-          </a>
+          </ScrollLink>
           <a href="mailto:saaranganand2013@gmail.com" className="inline-flex items-center gap-2 border border-white bg-white text-gray-900 h-12 px-6 rounded-xl hover:bg-white/70 transition duration-300">
             <span>👋</span>
             <span className="font-semibold">Let&apos;s Connect</span>

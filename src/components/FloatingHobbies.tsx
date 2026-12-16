@@ -110,6 +110,13 @@ export const FloatingHobbies = ({
       pill.style.top = "0";
     });
 
+    const render = () =>
+      bodies.forEach((b, i) => {
+        pills[i].style.transform = `translate(${b.x}px, ${b.y}px)`;
+      });
+    // Place the pills now: the loop below only runs while they're on screen
+    render();
+
     const observer = new ResizeObserver(() => {
       bounds.w = container.clientWidth;
       bounds.h = container.clientHeight;
@@ -136,6 +143,7 @@ export const FloatingHobbies = ({
       }
       pointer = { x: e.clientX, y: e.clientY, vx, vy, t: e.timeStamp };
       pointerMoved = true;
+      wake();
     };
     const onPointerEnd = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") pointer = null;
@@ -157,11 +165,22 @@ export const FloatingHobbies = ({
       else if (b.y + b.h > h) { b.y = Math.max(0, h - b.h); b.vy = -Math.abs(b.vy); }
     };
 
-    let frame: number;
-    let last = performance.now();
+    let frame = 0; // 0 while the loop is stopped
+    let visible = false;
+    let last = 0;
+
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      // Don't sweep the cursor from a stale position when the loop restarts
+      cursor = null;
+    };
+
     const step = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
+      const dt = Math.min(Math.max((now - last) / 1000, 0), 0.05);
       last = now;
+      const prev = bodies.map(({ x, y }) => ({ x, y }));
+      const pointerActive = pointerMoved;
 
       bodies.forEach((b) => {
         const speed = Math.hypot(b.vx, b.vy);
@@ -207,15 +226,40 @@ export const FloatingHobbies = ({
         bodies.forEach(keepInside);
       }
 
-      bodies.forEach((b, i) => {
-        pills[i].style.transform = `translate(${b.x}px, ${b.y}px)`;
-      });
+      render();
+
+      // With reduced motion nothing drifts, so once the pills have settled and
+      // the pointer is still, sleep until the pointer moves again
+      const settled = bodies.every(
+        (b, i) => Math.abs(b.x - prev[i].x) + Math.abs(b.y - prev[i].y) < 0.01,
+      );
+      if (drift === 0 && !pointerActive && settled) {
+        stop();
+        return;
+      }
       frame = requestAnimationFrame(step);
     };
-    frame = requestAnimationFrame(step);
+
+    const start = () => {
+      if (frame) return;
+      last = performance.now();
+      frame = requestAnimationFrame(step);
+    };
+    const wake = () => {
+      if (visible) start();
+    };
+
+    // Only run the simulation while the card is on screen
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) start();
+      else stop();
+    });
+    visibility.observe(container);
 
     return () => {
-      cancelAnimationFrame(frame);
+      stop();
+      visibility.disconnect();
       observer.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerMove);
