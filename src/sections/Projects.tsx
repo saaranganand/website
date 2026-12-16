@@ -5,8 +5,7 @@ import speakswarm from "@/assets/images/usageexample1.png";
 import netai from "@/assets/images/1764903068285.jpeg";
 import ledsure from "@/assets/ledsure_demo.gif";
 import Image from "next/image";
-import CheckCircleIcon from "@/assets/icons/check-circle.svg";
-import ArrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
+import { ArrowUpRightIcon, CheckCircleIcon } from "@/components/icons";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Card } from "@/components/Card";
 

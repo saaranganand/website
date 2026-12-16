@@ -63,7 +63,7 @@ import HTMLIcon from "@/assets/icons/html5.svg";
 import ReactIcon from "@/assets/icons/react.svg";
 import GithubIcon from "@/assets/icons/github.svg";
 import PythonIcon from "@/assets/icons/python-logo-only.svg";
-import ArrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
+import { ArrowUpRightIcon } from "@/components/icons";
 import mapImage from "@/assets/images/map.png";
 import smileMemoji from "@/assets/images/memoji-smile.png";
 import { CardHeader } from "@/components/CardHeader";
@@ -74,297 +74,297 @@ import { BookStack } from "@/components/BookStack";
 const toolboxItems = [
   {
     title: "JavaScript",
-    iconType: JavascriptIcon,
+    icon: JavascriptIcon,
     href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
   },
   {
     title: "TypeScript",
-    iconType: TypescriptIcon,
+    icon: TypescriptIcon,
     href: "https://www.typescriptlang.org/",
   },
   {
     title: "HTML5",
-    iconType: HTMLIcon,
+    icon: HTMLIcon,
     href: "https://developer.mozilla.org/en-US/docs/Web/HTML",
   },
   {
     title: "CSS3",
-    iconType: CssIcon,
+    icon: CssIcon,
     href: "https://developer.mozilla.org/en-US/docs/Web/CSS",
   },
   {
     title: "React",
-    iconType: ReactIcon,
+    icon: ReactIcon,
     href: "https://react.dev/",
   },
   {
     title: "Tailwind",
-    iconType: TailwindIcon,
+    icon: TailwindIcon,
     href: "https://tailwindcss.com/",
   },
   {
     title: "Git",
-    iconType: GitIcon,
+    icon: GitIcon,
     href: "https://git-scm.com/",
   },
   {
     title: "Github",
-    iconType: GithubIcon,
+    icon: GithubIcon,
     href: "https://github.com",
   },
   {
     title: "Python",
-    iconType: PythonIcon,
+    icon: PythonIcon,
     href: "https://www.python.org",
   },
   {
     title: "C",
-    iconType: CIcon,
+    icon: CIcon,
     href: "https://www.c-language.org/",
   },
   {
     title: "C++",
-    iconType: CppIcon,
+    icon: CppIcon,
     href: "https://cplusplus.com/",
   },
   {
     title: "Java",
-    iconType: JavaIcon,
+    icon: JavaIcon,
     href: "https://www.java.com/en/",
   },
   {
     title: "C#",
-    iconType: CsharpIcon,
+    icon: CsharpIcon,
     href: "https://learn.microsoft.com/en-us/dotnet/csharp/",
   },
   {
     title: "Lua",
-    iconType: LuaIcon,
+    icon: LuaIcon,
     href: "https://www.lua.org/",
   },
   {
     title: "Kotlin",
-    iconType: KotlinIcon,
+    icon: KotlinIcon,
     href: "https://kotlinlang.org/",
   },
   {
     title: "R",
-    iconType: RIcon,
+    icon: RIcon,
     href: "https://www.r-project.org/",
   },
   {
     title: "Bash",
-    iconType: BashIcon,
+    icon: BashIcon,
     href: "https://www.gnu.org/software/bash/",
   },
   {
     title: "LaTeX",
-    iconType: LatexIcon,
+    icon: LatexIcon,
     href: "https://www.latex-project.org/",
   },
   {
     title: "PyTorch",
-    iconType: TorchIcon,
+    icon: TorchIcon,
     href: "https://pytorch.org/",
   },
   {
     title: "HuggingFace",
-    iconType: HuggingIcon,
+    icon: HuggingIcon,
     href: "https://huggingface.co/",
   },
   {
     title: "OpenCV",
-    iconType: OpencvIcon,
+    icon: OpencvIcon,
     href: "https://opencv.org/",
   },
   {
     title: "Scikit-Learn",
-    iconType: SKLIcon,
+    icon: SKLIcon,
     href: "https://scikit-learn.org/",
   },
   {
     title: "Numpy",
-    iconType: NumpyIcon,
+    icon: NumpyIcon,
     href: "https://numpy.org/",
   },
   {
     title: "pandas",
-    iconType: PandasIcon,
+    icon: PandasIcon,
     href: "https://pandas.pydata.org/",
   },
   {
     title: "Matplotlib",
-    iconType: MPLIcon,
+    icon: MPLIcon,
     href: "https://matplotlib.org/",
   },
   {
     title: "Claude",
-    iconType: ClaudeIcon,
+    icon: ClaudeIcon,
     href: "https://claude.ai/",
   },
   {
     title: "Next.js",
-    iconType: NextIcon,
+    icon: NextIcon,
     href: "https://nextjs.org/",
   },
   {
     title: "Node.js",
-    iconType: NodeIcon,
+    icon: NodeIcon,
     href: "https://nodejs.org/",
   },
   {
     title: "Flask",
-    iconType: FlaskIcon,
+    icon: FlaskIcon,
     href: "https://flask.palletsprojects.com/",
   },
   {
     title: "Java Spring",
-    iconType: SprIcon,
+    icon: SprIcon,
     href: "https://spring.io/projects/spring-boot",
   },
   {
     title: "Unity",
-    iconType: UnityIcon,
+    icon: UnityIcon,
     href: "https://unity.com/",
   },
   {
     title: "Godot",
-    iconType: GodotIcon,
+    icon: GodotIcon,
     href: "https://godotengine.org/",
   },
   {
     title: "Raylib",
-    iconType: RaylibIcon,
+    icon: RaylibIcon,
     href: "https://www.raylib.com/",
   },
   {
     title: "SDL",
-    iconType: SDLIcon,
+    icon: SDLIcon,
     href: "https://www.libsdl.org/",
   },
   {
     title: "Odin",
-    iconType: OdinIcon,
+    icon: OdinIcon,
     href: "https://odin-lang.org/",
   },
   {
     title: "Monogame",
-    iconType: MonogameIcon,
+    icon: MonogameIcon,
     href: "https://monogame.net/",
   },
   {
     title: "OpenGL",
-    iconType: OpenGLIcon,
+    icon: OpenGLIcon,
     href: "https://www.opengl.org/",
   },
   {
     title: "Docker",
-    iconType: DockerIcon,
+    icon: DockerIcon,
     href: "https://www.docker.com/",
   },
   {
     title: "GCP",
-    iconType: GCPIcon,
+    icon: GCPIcon,
     href: "https://cloud.google.com/",
   },
   {
     title: "Github Actions",
-    iconType: ActionsIcon,
+    icon: ActionsIcon,
     href: "https://github.com/features/actions",
   },
   {
     title: "PostgreSQL",
-    iconType: PostgresIcon,
+    icon: PostgresIcon,
     href: "https://www.postgresql.org/",
   },
   {
     title: "CMake",
-    iconType: CmakeIcon,
+    icon: CmakeIcon,
     href: "https://cmake.org/",
   },
   {
     title: "Gradle",
-    iconType: GradleIcon,
+    icon: GradleIcon,
     href: "https://gradle.org/",
   },
   {
     title: "Maven",
-    iconType: MavenIcon,
+    icon: MavenIcon,
     href: "https://maven.apache.org/",
   },
   {
     title: "Postman",
-    iconType: PostmanIcon,
+    icon: PostmanIcon,
     href: "https://www.postman.com/",
   },
   {
     title: "Jira",
-    iconType: JiraIcon,
+    icon: JiraIcon,
     href: "https://www.atlassian.com/software/jira",
   },
   {
     title: "Figma",
-    iconType: FigmaIcon,
+    icon: FigmaIcon,
     href: "https://www.figma.com/",
   },
   {
     title: "Linux Mint",
-    iconType: MintIcon,
+    icon: MintIcon,
     href: "https://linuxmint.com/",
   },
   {
     title: "Pop!_OS",
-    iconType: PoposIcon,
+    icon: PoposIcon,
     href: "https://system76.com/pop/",
   },
   {
     title: "Fedora Linux",
-    iconType: FedoraIcon,
+    icon: FedoraIcon,
     href: "https://fedoraproject.org/",
   },
   {
     title: "Android",
-    iconType: AndroidIcon,
+    icon: AndroidIcon,
     href: "https://www.android.com/",
   },
   {
     title: "VSCode",
-    iconType: VScodeIcon,
+    icon: VScodeIcon,
     href: "https://code.visualstudio.com/",
   },
   {
     title: "PyCharm",
-    iconType: PyCharmIcon,
+    icon: PyCharmIcon,
     href: "https://www.jetbrains.com/pycharm/",
   },
   {
     title: "IntelliJ",
-    iconType: IntellijIcon,
+    icon: IntellijIcon,
     href: "https://www.jetbrains.com/idea/",
   },
   {
     title: "CLion",
-    iconType: CLionIcon,
+    icon: CLionIcon,
     href: "https://www.jetbrains.com/clion/",
   },
   {
     title: "XCode",
-    iconType: XCodeIcon,
+    icon: XCodeIcon,
     href: "https://developer.apple.com/xcode/",
   },
   {
     title: "Neovim",
-    iconType: NvimIcon,
+    icon: NvimIcon,
     href: "https://neovim.io/",
   },
   {
     title: "FFmpeg",
-    iconType: ffmpegIcon,
+    icon: ffmpegIcon,
     href: "https://ffmpeg.org/",
   },
   {
     title: "Jupyter Notebook",
-    iconType: JnoteIcon,
+    icon: JnoteIcon,
     href: "https://jupyter.org/",
   },
 ];
@@ -491,6 +491,7 @@ export const AboutSection = () => {
                 items={toolboxItems}
                 className="mt-3"
                 itemsWrapperClassName="animate-move-right [animation-duration:100s]"
+                decorative
               />
             </Card>
           </div>

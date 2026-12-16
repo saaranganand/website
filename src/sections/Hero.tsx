@@ -1,6 +1,6 @@
 import memojiImage from "@/assets/images/memoji-computer.png";
 import Image from "next/image";
-import ArrowDown from "@/assets/icons/arrow-down.svg";
+import { ArrowDownIcon } from "@/components/icons";
 
 const AVAILABLE = false;
 
@@ -43,7 +43,7 @@ export const HeroSection = () => {
             className="inline-flex items-center gap-2 border border-white/15 px-6 h-12 rounded-xl hover:bg-white/5 transition duration-300"
           >
             <span className="font-semibold">Explore My Work</span>
-            <ArrowDown className="size-4" />
+            <ArrowDownIcon className="size-4" />
           </a>
           <a href="mailto:saaranganand2013@gmail.com" className="inline-flex items-center gap-2 border border-white bg-white text-gray-900 h-12 px-6 rounded-xl hover:bg-white/70 transition duration-300">
             <span>👋</span>
