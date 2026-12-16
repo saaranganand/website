@@ -1,6 +1,6 @@
 import memojiImage from "@/assets/images/memoji-computer.png";
 import Image from "next/image";
-import { ArrowDownIcon } from "@/components/icons";
+import { ArrowDownIcon, ArrowUpRightIcon } from "@/components/icons";
 import { ScrollLink } from "@/components/ScrollLink";
 
 const AVAILABLE = false;
@@ -39,7 +39,7 @@ export const HeroSection = () => {
             Saarang Anand
           </h1>
           <p className="mt-4 text-center text-white/60 md:text-lg">
-            Computer science student @ SFU and full stack software engineer. Passionate about building efficient systems and automating repetitive tasks.
+            Computer Science Honours student @ SFU and full stack software engineer. Passionate about building efficient systems and automating repetitive tasks.
           </p>
         </div>
         <div className="flex flex-col md:flex-row justify-center items-center mt-8 gap-4">
@@ -50,6 +50,15 @@ export const HeroSection = () => {
             <span className="font-semibold">Explore My Work</span>
             <ArrowDownIcon className="size-4" />
           </ScrollLink>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-2 border border-white/15 px-6 h-12 rounded-xl hover:bg-white/5 transition duration-300"
+          >
+            <span className="font-semibold">Resume</span>
+            <ArrowUpRightIcon className="size-4" />
+          </a>
           <a href="mailto:saaranganand2013@gmail.com" className="inline-flex items-center gap-2 border border-white bg-white text-gray-900 h-12 px-6 rounded-xl hover:bg-white/70 transition duration-300">
             <span>👋</span>
             <span className="font-semibold">Let&apos;s Connect</span>
