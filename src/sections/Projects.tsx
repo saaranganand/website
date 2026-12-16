@@ -16,9 +16,9 @@ const portfolioProjects = [
     year: "2026",
     title: "SpeakSwarm",
     results: [
-      { title: "Built the first system to generate and execute co-speech gestures on a non-humanoid robot swarm"},
-      { title: "Achieved 92.5% keyword coverage across 40 concepts in evaluation"},
-      { title: "Co-authored a full paper submitted to ACM UIST 2026 and ACM CHI 2027"},
+      { title: "Engineered the robot execution layer for an AI pipeline that turns any spoken keyword into a matching formation of 25 robots, timed to speech"},
+      { title: "User study participants preferred our system over the state-of-the-art baseline in 93% of head-to-head trials"},
+      { title: "Co-authored a full research paper, now in revision for ACM Transactions on Human-Robot Interaction (THRI)"},
     ],
     link: "https://youtu.be/6px1I45Cz4g",
     image: speakswarm,
