@@ -44,7 +44,7 @@ const experiences: Experience[] = [
     company: "Grit Financial Inc.",
     period: "2024 - Present",
     roles: [
-      { title: "Software Developer", period: "Part-time · Sep 2026 - Present" },
+      { title: "Software Engineer", period: "Part-time · Sep 2026 - Present" },
       { title: "Software Developer Intern", period: "Summers 2024 - 2026" },
     ],
     highlights: [
